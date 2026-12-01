@@ -1,0 +1,16 @@
+diff --git a/dist/runtime/remote-entry.js b/dist/runtime/remote-entry.js
+index d71bf2971a2800b5f3c470e45c3f04a55b1ab51f..18fe4dc4ba1b472492201f49a79e1ba7217f25cf 100644
+--- a/dist/runtime/remote-entry.js
++++ b/dist/runtime/remote-entry.js
+@@ -41,7 +41,10 @@ async function init(shared = {}, initScope = []) {
+         hmr.setup();
+         hmrInitialized = true;
+     }
+-    await Promise.all(Object.keys(shared).map(loadSharedToRegistry));
++    // The share scope comes from the container that loads this one, and can hold packages this
++    // container doesn't declare. Only declared ones have a config to load them with; loading
++    // any other fails with "undefined is not a function".
++    await Promise.all(Object.keys(shared).filter((id) => id in usedShared).map(loadSharedToRegistry));
+     return instance;
+ }
+ globalThis.__FEDERATION__ ??= {};
