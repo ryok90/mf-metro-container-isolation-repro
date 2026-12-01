@@ -1,6 +1,6 @@
 # `@module-federation/metro`: a remote fails to initialize, and the host loads its own bundles from the remote
 
-Reproduction for two problems in `@module-federation/metro` 2.9.5. Each has its own fix in `fixes/`, applied with `./fix.sh`.
+Reproduction for [module-federation/core#5327](https://github.com/module-federation/core/issues/5327) and [module-federation/core#5328](https://github.com/module-federation/core/issues/5328), two problems in `@module-federation/metro` 2.9.5. Each has its own fix in `fixes/`, applied with `./fix.sh`.
 
 Two blank Expo SDK 58 apps (`create-expo-app --template blank`), each with a `metro.config.js` that calls `withModuleFederation`:
 
